@@ -50,3 +50,16 @@ WITH CHECK OPTION;
 
 
 -- Tarea 5: Auditoría, Resolución de Incidencias y Reflexión Crítica (Apartado de Análisis y Razonamiento)
+
+-- 1 Auditoría de privilegios efectivos
+SHOW GRANTS FOR 'auditor_externo'@'%';
+SELECT CURRENT_ROLE();
+
+-- 2 Reflexión sobre el Principio de Mínimo Privilegio
+Conceder TODOS LOS PRIVILEGIOS de una base de datos a todos los usuarios de la aplicación no es recomendable ya que todos ellos podrían hacer cualquier cosa dentro de la base de datos.
+Si la aplicación es vulnerable al ataque de inyección SQL sería fácil para el atacante utilizar todos estos permisos para manipular,borrar y consultar datos sensibles.
+
+-- 3 Análisis de comportamiento del CHECK OPTION
+El uso del "WITH CHECK OPTION" es para evitar que cualquier dato que no cumpla con los criterios ingrese a la vista.
+Si se omite de la "v_articulos_gama_baja" se pueden insertar en la tabla "articulos", artículos que no pertenecen. Estos datos se guardan en la tabla pero no son visibles.
+
